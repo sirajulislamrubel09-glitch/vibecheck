@@ -2,193 +2,131 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 
-export default function LoginPage() {
+export default function Login() {
   const [tab, setTab] = useState('login')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
-  const [msg, setMsg] = useState('')
+  const [msg, setMsg] = useState({ text: '', type: '' })
   const router = useRouter()
 
   const handleSubmit = async () => {
-    if (!email || !password) { setMsg('Fill all fields!'); return }
+    if (!email || !password) { setMsg({ text: 'Please fill all fields!', type: 'error' }); return }
     setLoading(true)
-    await new Promise(r => setTimeout(r, 1000))
-    setMsg(tab === 'signup' ? 'Account created! 🎉' : 'Welcome back! 🔥')
+    await new Promise(r => setTimeout(r, 1200))
+    setMsg({ text: tab === 'login' ? 'Welcome back! 🔥' : 'Account created! 🎉', type: 'success' })
     setTimeout(() => router.push('/dashboard'), 1500)
-    setLoading(false)
   }
 
   return (
     <main style={{
-      minHeight: '100vh', background: '#050508',
-      fontFamily: "'Syne', sans-serif",
-      display: 'flex', alignItems: 'center',
-      justifyContent: 'center', padding: '24px',
-      position: 'relative', overflow: 'hidden'
+      minHeight: '100vh', background: 'var(--bg)',
+      display: 'flex', flexDirection: 'column',
+      alignItems: 'center', justifyContent: 'center',
+      padding: '24px', position: 'relative', overflow: 'hidden'
     }}>
-      <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet" />
 
-      {/* BG orbs */}
-      <div style={{
-        position: 'fixed', width: '400px', height: '400px',
-        borderRadius: '50%', top: '-100px', right: '-100px',
-        background: 'radial-gradient(circle, rgba(139,92,246,0.12) 0%, transparent 70%)',
-        pointerEvents: 'none'
-      }} />
-      <div style={{
-        position: 'fixed', width: '300px', height: '300px',
-        borderRadius: '50%', bottom: '-50px', left: '-50px',
-        background: 'radial-gradient(circle, rgba(236,72,153,0.1) 0%, transparent 70%)',
-        pointerEvents: 'none'
-      }} />
+      {/* BG Orbs */}
+      <div style={{ position: 'fixed', width: '500px', height: '500px', borderRadius: '50%', top: '-200px', right: '-150px', background: 'radial-gradient(circle, rgba(124,92,252,0.12) 0%, transparent 65%)', pointerEvents: 'none' }} />
+      <div style={{ position: 'fixed', width: '400px', height: '400px', borderRadius: '50%', bottom: '-150px', left: '-100px', background: 'radial-gradient(circle, rgba(240,64,160,0.1) 0%, transparent 65%)', pointerEvents: 'none' }} />
 
-      <style>{`
-        @keyframes fadeUp {
-          from { opacity: 0; transform: translateY(20px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        input:focus {
-          border-color: rgba(139,92,246,0.6) !important;
-          outline: none;
-          box-shadow: 0 0 0 3px rgba(139,92,246,0.1);
-        }
-      `}</style>
+      <div className="fade-up" style={{ width: '100%', maxWidth: '380px', position: 'relative', zIndex: 10 }}>
 
-      <div style={{
-        width: '100%', maxWidth: '380px',
-        animation: 'fadeUp 0.6s ease forwards'
-      }}>
         {/* Logo */}
         <div style={{ textAlign: 'center', marginBottom: '32px' }}>
           <div style={{
-            fontSize: '32px', fontWeight: 800,
-            background: 'linear-gradient(135deg, #8b5cf6, #ec4899)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            marginBottom: '8px'
+            fontSize: '36px', fontWeight: 800,
+            fontFamily: 'var(--font-display)',
+            background: 'linear-gradient(135deg, #7c5cfc, #f040a0)',
+            WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
+            marginBottom: '6px'
           }}>VibeCheck✓</div>
-          <p style={{
-            color: 'rgba(255,255,255,0.4)', fontSize: '14px',
-            fontFamily: "'Space Grotesk', sans-serif", margin: 0
-          }}>
-            {tab === 'login' ? 'Welcome back! 👋' : 'Join 500K players 🔥'}
+          <p style={{ color: 'var(--gray3)', fontSize: '14px' }}>
+            {tab === 'login' ? 'Welcome back! 👋' : 'Join 500K+ players 🔥'}
           </p>
         </div>
 
         {/* Card */}
         <div style={{
-          background: 'rgba(255,255,255,0.03)',
+          background: 'var(--bg2)',
           border: '1px solid rgba(255,255,255,0.08)',
-          borderRadius: '28px', padding: '28px'
+          borderRadius: 'var(--radius-xl)', padding: '28px'
         }}>
+
           {/* Tabs */}
           <div style={{
             display: 'flex', background: 'rgba(255,255,255,0.04)',
-            borderRadius: '14px', padding: '4px',
+            borderRadius: 'var(--radius-md)', padding: '4px',
             marginBottom: '24px', gap: '4px'
           }}>
             {['login', 'signup'].map(t => (
               <button key={t} onClick={() => setTab(t)} style={{
-                flex: 1, padding: '10px',
-                borderRadius: '10px', border: 'none',
-                background: tab === t
-                  ? 'linear-gradient(135deg, #8b5cf6, #ec4899)'
-                  : 'transparent',
-                color: tab === t ? 'white' : 'rgba(255,255,255,0.4)',
-                fontWeight: 700, cursor: 'pointer',
-                fontSize: '14px', fontFamily: 'inherit',
-                transition: 'all 0.2s ease'
+                flex: 1, padding: '11px',
+                borderRadius: 'calc(var(--radius-md) - 4px)',
+                border: 'none', fontFamily: 'var(--font-display)',
+                fontWeight: 700, fontSize: '14px', cursor: 'pointer',
+                transition: 'all 0.25s ease',
+                background: tab === t ? 'linear-gradient(135deg, #7c5cfc, #f040a0)' : 'transparent',
+                color: tab === t ? 'white' : 'var(--gray3)',
               }}>
                 {t === 'login' ? 'Login' : 'Sign Up'}
               </button>
             ))}
           </div>
 
-          {msg && (
+          {/* Message */}
+          {msg.text && (
             <div style={{
-              padding: '12px', borderRadius: '12px',
-              background: msg.includes('!') && !msg.includes('Fill')
-                ? 'rgba(16,185,129,0.1)' : 'rgba(239,68,68,0.1)',
-              border: `1px solid ${msg.includes('!') && !msg.includes('Fill')
-                ? 'rgba(16,185,129,0.3)' : 'rgba(239,68,68,0.3)'}`,
-              color: msg.includes('!') && !msg.includes('Fill') ? '#10b981' : '#ef4444',
-              fontSize: '14px', marginBottom: '16px',
-              fontFamily: "'Space Grotesk', sans-serif",
-              textAlign: 'center'
-            }}>{msg}</div>
+              padding: '12px 16px', borderRadius: 'var(--radius-sm)',
+              marginBottom: '16px', fontSize: '14px', textAlign: 'center',
+              background: msg.type === 'success' ? 'rgba(16,185,129,0.1)' : 'rgba(239,68,68,0.1)',
+              border: `1px solid ${msg.type === 'success' ? 'rgba(16,185,129,0.3)' : 'rgba(239,68,68,0.3)'}`,
+              color: msg.type === 'success' ? '#10b981' : '#ef4444'
+            }}>{msg.text}</div>
           )}
 
-          <div style={{ marginBottom: '14px' }}>
-            <label style={{
-              display: 'block', fontSize: '12px',
-              fontWeight: 700, color: 'rgba(255,255,255,0.5)',
-              marginBottom: '8px', textTransform: 'uppercase',
-              letterSpacing: '1px', fontFamily: "'Space Grotesk', sans-serif"
-            }}>Email</label>
-            <input
-              type="email" placeholder="your@email.com"
-              value={email} onChange={e => setEmail(e.target.value)}
-              style={{
-                width: '100%', padding: '14px 16px',
-                borderRadius: '14px',
-                border: '1px solid rgba(255,255,255,0.1)',
-                background: 'rgba(255,255,255,0.04)',
-                color: 'white', fontSize: '15px',
-                fontFamily: "'Space Grotesk', sans-serif",
-                boxSizing: 'border-box',
-                transition: 'all 0.2s ease'
-              }} />
-          </div>
+          {/* Fields */}
+          {[
+            { label: 'Email', type: 'email', val: email, set: setEmail, ph: 'your@email.com' },
+            { label: 'Password', type: 'password', val: password, set: setPassword, ph: '••••••••' },
+          ].map(field => (
+            <div key={field.label} style={{ marginBottom: '14px' }}>
+              <label style={{
+                display: 'block', fontSize: '11px', fontWeight: 700,
+                color: 'var(--gray3)', marginBottom: '8px',
+                textTransform: 'uppercase', letterSpacing: '1.5px'
+              }}>{field.label}</label>
+              <input
+                type={field.type} placeholder={field.ph}
+                value={field.val} onChange={e => field.set(e.target.value)}
+                className="input-field"
+                style={{ padding: '14px 16px', borderRadius: 'var(--radius-sm)', fontSize: '15px', boxSizing: 'border-box' as any }}
+              />
+            </div>
+          ))}
 
-          <div style={{ marginBottom: '24px' }}>
-            <label style={{
-              display: 'block', fontSize: '12px',
-              fontWeight: 700, color: 'rgba(255,255,255,0.5)',
-              marginBottom: '8px', textTransform: 'uppercase',
-              letterSpacing: '1px', fontFamily: "'Space Grotesk', sans-serif"
-            }}>Password</label>
-            <input
-              type="password" placeholder="••••••••"
-              value={password} onChange={e => setPassword(e.target.value)}
-              style={{
-                width: '100%', padding: '14px 16px',
-                borderRadius: '14px',
-                border: '1px solid rgba(255,255,255,0.1)',
-                background: 'rgba(255,255,255,0.04)',
-                color: 'white', fontSize: '15px',
-                fontFamily: "'Space Grotesk', sans-serif",
-                boxSizing: 'border-box',
-                transition: 'all 0.2s ease'
-              }} />
-          </div>
+          <div style={{ marginBottom: '20px' }} />
 
           <button
-            onClick={handleSubmit}
-            disabled={loading}
+            onClick={handleSubmit} disabled={loading}
+            className="btn-primary"
             style={{
               width: '100%', padding: '16px',
-              borderRadius: '14px',
-              background: 'linear-gradient(135deg, #8b5cf6, #ec4899)',
-              border: 'none', color: 'white',
-              fontSize: '15px', fontWeight: 800,
-              cursor: loading ? 'not-allowed' : 'pointer',
-              fontFamily: 'inherit', opacity: loading ? 0.7 : 1,
-              transition: 'all 0.2s ease'
+              borderRadius: 'var(--radius-sm)', fontSize: '15px',
+              opacity: loading ? 0.7 : 1,
+              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px'
             }}>
-            {loading ? '...' : tab === 'login' ? '🔥 Login' : '🚀 Create Account'}
+            {loading ? (
+              <span style={{ width: '18px', height: '18px', border: '2px solid rgba(255,255,255,0.3)', borderTopColor: 'white', borderRadius: '50%', animation: 'spin 0.8s linear infinite', display: 'inline-block' }} />
+            ) : (
+              <>{tab === 'login' ? '🔥 Login' : '🚀 Create Account'}</>
+            )}
           </button>
 
-          <p style={{
-            textAlign: 'center', marginTop: '16px',
-            fontSize: '13px', color: 'rgba(255,255,255,0.3)',
-            fontFamily: "'Space Grotesk', sans-serif"
-          }}>
+          <p style={{ textAlign: 'center', marginTop: '16px', fontSize: '13px', color: 'var(--gray3)' }}>
             Or{' '}
-            <span
-              onClick={() => router.push('/quiz')}
-              style={{ color: '#a78bfa', cursor: 'pointer' }}>
-              play without account
+            <span onClick={() => router.push('/quiz')} style={{ color: '#a78bfa', cursor: 'pointer', fontWeight: 500 }}>
+              play without account →
             </span>
           </p>
         </div>
